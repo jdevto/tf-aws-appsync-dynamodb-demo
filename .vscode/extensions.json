@@ -22,6 +22,7 @@
     "ms-python.pylint",
     "ms-python.black-formatter",
     "ms-kubernetes-tools.vscode-kubernetes-tools",
-    "ms-vscode.vscode-docker"
+    "ms-vscode.vscode-docker",
+    "sodatea.velocity"
   ]
 }

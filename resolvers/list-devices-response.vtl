@@ -1,0 +1,25 @@
+## Transform DynamoDB items to GraphQL DeviceConnection
+#if($ctx.error)
+  $util.error($ctx.error.message, $ctx.error.type)
+#end
+
+#set($items = $ctx.result.items)
+#if(!$items)
+  #set($items = [])
+#end
+
+{
+  "items": [
+    #foreach($item in $items)
+    {
+      "deviceId": "$item.deviceId",
+      "name": "$item.name",
+      "model": "$item.model",
+      "firmware": "$item.firmware",
+      "location": "$item.location",
+      "status": "$item.status"
+    }#if($foreach.hasNext),#end
+    #end
+  ],
+  "nextToken": #if($ctx.result.nextToken)"$ctx.result.nextToken"#else null#end
+}

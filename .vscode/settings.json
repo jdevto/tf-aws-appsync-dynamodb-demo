@@ -11,7 +11,8 @@
     "*.dockerfile": "dockerfile",
     "*.sh.tpl": "shellscript",
     "docker-compose*.yml": "yaml",
-    "Dockerfile*": "dockerfile"
+    "Dockerfile*": "dockerfile",
+    "*.vtl": "velocity"
   },
   "files.exclude": {
     "**/.git": true,

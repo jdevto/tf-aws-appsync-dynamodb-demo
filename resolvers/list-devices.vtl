@@ -1,0 +1,8 @@
+## Direct Resolver: listDevices
+## Scans Devices table with pagination
+{
+  "version": "2018-05-29",
+  "operation": "Scan"#if($ctx.arguments.limit),
+  "limit": $ctx.arguments.limit#end#if($ctx.arguments.nextToken),
+  "nextToken": "$ctx.arguments.nextToken"#end
+}
