@@ -1,0 +1,10 @@
+## Store telemetry result in stash for pipeline-after
+#if($ctx.error)
+  $util.error($ctx.error.message, $ctx.error.type)
+#end
+
+## Store result in stash
+#set($ctx.stash.telemetryResult = $ctx.result)
+
+## Return result for next function
+$util.toJson($ctx.result)

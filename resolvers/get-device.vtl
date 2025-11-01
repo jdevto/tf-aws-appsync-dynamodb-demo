@@ -1,0 +1,9 @@
+## Function 1: Get Device from Devices table
+#set($deviceId = $ctx.stash.deviceId)
+{
+  "version": "2018-05-29",
+  "operation": "GetItem",
+  "key": {
+    "deviceId": $util.dynamodb.toDynamoDBJson($deviceId)
+  }
+}

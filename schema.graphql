@@ -1,0 +1,46 @@
+type Device {
+  deviceId: ID!
+  name: String!
+  model: String!
+  firmware: String!
+  location: String!
+  status: String!
+}
+
+type Telemetry {
+  deviceId: ID!
+  timestamp: String!
+  metrics: AWSJSON!
+  battery: Int
+  signal: Int
+}
+
+type Alert {
+  alertId: ID!
+  deviceId: ID!
+  type: String!
+  severity: String!
+  message: String!
+  createdAt: String!
+  isActive: Boolean!
+}
+
+type DeviceDashboard {
+  device: Device!
+  latestTelemetry: Telemetry @aws_auth
+  activeAlerts: [Alert!]! @aws_auth
+}
+
+type DeviceConnection {
+  items: [Device!]!
+  nextToken: String
+}
+
+type Query {
+  getDeviceDashboard(deviceId: ID!): DeviceDashboard
+  listDevices(limit: Int, nextToken: String): DeviceConnection
+}
+
+schema {
+  query: Query
+}

@@ -1,0 +1,13 @@
+## Function 3: Query active alerts from Alerts table using GSI
+{
+  "version": "2018-05-29",
+  "operation": "Query",
+  "index": "activeIndex",
+  "query": {
+    "expression": "deviceId = :deviceId AND isActive = :isActive",
+    "expressionValues": {
+      ":deviceId": $util.dynamodb.toDynamoDBJson($ctx.stash.deviceId),
+      ":isActive": $util.dynamodb.toDynamoDBJson("true")
+    }
+  }
+}

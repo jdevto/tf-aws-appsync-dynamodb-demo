@@ -1,0 +1,35 @@
+## Pipeline After Template - access all results from stash
+#if($ctx.error)
+  $util.error($ctx.error.message, $ctx.error.type)
+#end
+
+## Get results from stash (stored by each function's response template)
+#set($device = $ctx.stash.deviceResult)
+#set($telemetry = $ctx.stash.telemetryResult)
+#set($alerts = $ctx.stash.alertsResult)
+
+## Check if device was found
+#if(!$device || !$device.deviceId)
+  $util.error("Device not found", "NotFoundException")
+#end
+
+## Extract alerts items
+#set($alertsList = [])
+#if($alerts && $alerts.Items)
+  #set($alertsList = $alerts.Items)
+#elseif($alerts && $alerts.items)
+  #set($alertsList = $alerts.items)
+#end
+
+## Build telemetry (null if not found)
+#set($telemetryJson = "null")
+#if($telemetry && $telemetry.deviceId)
+  #set($telemetryJson = $util.toJson($telemetry))
+#end
+
+## Return response
+{
+  "device": $util.toJson($device),
+  "latestTelemetry": $telemetryJson,
+  "activeAlerts": $util.toJson($alertsList)
+}
